@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "baseUrl": "./src",
+        "paths": {
+            "@assets/*": ["assets/*"],
+            "@constant": ["constant"],
+            "@theme": ["theme"],
+            "@components": ["components"],
+            "@app": ["app"],
+            "@api": ["api"],
+            "@features": ["features"],
+            "@util": ["util"]
+        }
+    }
+}
