@@ -1,0 +1,47 @@
+User:
+    uid
+    email
+    displayName
+    pwd
+    role : (default : developer (value = 1)) and for admin (value = 2)
+    members m2m through = user_project
+    tickets 1:n through = user_tickets
+
+Project:
+    uid
+    key
+    name
+    created_at
+    status: archive | active
+    tickets 1:n through = project_tickets
+    members m2m
+
+user_project(m2m):
+    user
+    project
+    power (0 for viewer, 1 for member, 2 for administrator)
+
+Ticket:
+    uid
+    key
+    title
+    desc
+    priority
+    status = To Do | In Progress | Done(Ready to be closed)
+    deadline
+    reporter
+    assignee
+    subscribed_users : (default : reporter & assignee)
+    project n:1 through = project_tickets
+    comments 1:n through = ticket_comments
+
+Comment:
+    uid 
+    ticket
+    user(created_by)
+
+Report:
+
+
+
+Subscription:
